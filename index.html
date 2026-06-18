@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F1115" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Streaks" />
+  <title>Streaks — Habit Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <div id="app">
+    <!-- ===== TODAY ===== -->
+    <section id="view-today" class="view" data-view="today">
+      <header class="app-header">
+        <div>
+          <p class="header-date" id="today-date">Today</p>
+          <h1 class="header-title">Today</h1>
+        </div>
+      </header>
+
+      <div class="progress-card" id="progress-card">
+        <div class="progress-row">
+          <span class="muted">Day complete</span>
+          <span class="progress-count" id="progress-count">0 / 0</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+
+      <div class="habit-list" id="today-list"></div>
+
+      <div class="empty-state" id="today-empty" hidden>
+        <i class="ti ti-seedling"></i>
+        <p>No habits yet.</p>
+        <button class="primary-btn" id="first-habit-btn">Add your first habit</button>
+      </div>
+    </section>
+
+    <!-- ===== HABITS ===== -->
+    <section id="view-habits" class="view" data-view="habits" hidden>
+      <header class="app-header">
+        <div>
+          <p class="header-date">Manage</p>
+          <h1 class="header-title">Habits</h1>
+        </div>
+        <button class="icon-btn accent" id="add-habit" aria-label="Add habit"><i class="ti ti-plus"></i></button>
+      </header>
+      <div class="habit-list editable" id="habits-list"></div>
+      <div class="empty-state" id="habits-empty" hidden>
+        <i class="ti ti-list-check"></i>
+        <p>Create habits to track every day.</p>
+      </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section id="view-stats" class="view" data-view="stats" hidden>
+      <header class="app-header">
+        <div>
+          <p class="header-date">Progress</p>
+          <h1 class="header-title">Stats</h1>
+        </div>
+      </header>
+      <div class="stat-grid" id="stat-grid"></div>
+      <p class="hint" id="heat-hint" hidden><i class="ti ti-hand-finger" aria-hidden="true"></i> Tap any square to fix a missed day.</p>
+      <div id="heatmaps"></div>
+      <div class="empty-state" id="stats-empty" hidden>
+        <i class="ti ti-chart-dots"></i>
+        <p>Track a few days to see your trends.</p>
+      </div>
+    </section>
+
+    <!-- ===== BOTTOM NAV ===== -->
+    <nav class="tabbar">
+      <button class="tab active" data-goto="today"><i class="ti ti-home"></i><span>Today</span></button>
+      <button class="tab" data-goto="habits"><i class="ti ti-list-check"></i><span>Habits</span></button>
+      <button class="tab" data-goto="stats"><i class="ti ti-chart-bar"></i><span>Stats</span></button>
+    </nav>
+  </div>
+
+  <!-- ===== HABIT EDITOR SHEET ===== -->
+  <div class="sheet-backdrop" id="sheet" hidden>
+    <div class="sheet">
+      <div class="sheet-grip"></div>
+      <h2 class="sheet-title" id="sheet-title">New habit</h2>
+      <label class="field-label">Name</label>
+      <input type="text" id="habit-name" class="text-input" placeholder="e.g. Morning workout" maxlength="40" />
+
+      <label class="field-label">Icon</label>
+      <div class="icon-picker" id="icon-picker"></div>
+
+      <label class="field-label">Schedule</label>
+      <div class="weekday-picker" id="weekday-picker"></div>
+      <button class="link-btn" id="everyday-btn">Every day</button>
+
+      <div class="sheet-actions">
+        <button class="danger-btn" id="delete-habit" hidden>Delete</button>
+        <div class="spacer"></div>
+        <button class="ghost-btn" id="cancel-habit">Cancel</button>
+        <button class="primary-btn" id="save-habit">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONFIRM DIALOG ===== -->
+  <div class="sheet-backdrop" id="confirm" hidden>
+    <div class="sheet confirm-sheet" role="alertdialog" aria-modal="true" aria-labelledby="confirm-msg">
+      <div class="sheet-grip"></div>
+      <p class="confirm-msg" id="confirm-msg"></p>
+      <div class="sheet-actions">
+        <div class="spacer"></div>
+        <button class="ghost-btn" id="confirm-cancel">Cancel</button>
+        <button class="primary-btn danger-fill" id="confirm-ok">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.30.0/tabler-icons.min.css" />
+  <script src="storage.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

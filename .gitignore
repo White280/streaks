@@ -1,0 +1,9 @@
+# Dev tooling / artifacts — not part of the deployed app
+.claude/
+.impeccable/
+deploy/
+node_modules/
+*.log
+
+# macOS
+.DS_Store
