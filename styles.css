@@ -3,6 +3,7 @@
   --surface: #161A22;
   --surface-2: #1B2030;
   --line: #23293A;
+  --hairline: rgba(255, 255, 255, 0.08);
   --text: #F2F3F5;
   --muted: #8A8F98;
   --teal: #5DCAA5;
@@ -187,7 +188,7 @@ html, body {
   display: flex; justify-content: space-around;
   background: rgba(18,21,28,0.92);
   backdrop-filter: blur(12px);
-  border-top: 0.5px solid var(--line);
+  border-top: 0.5px solid var(--hairline);
   padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
   z-index: 20;
 }
@@ -237,7 +238,7 @@ html, body {
 .sheet-title { margin: 0 0 16px; font-size: 19px; font-weight: 600; }
 .field-label { display: block; font-size: 12px; color: var(--muted); margin: 14px 0 7px; }
 .text-input {
-  width: 100%; background: var(--bg); border: 1px solid var(--line);
+  width: 100%; background: var(--bg); border: 1px solid var(--hairline);
   border-radius: 10px; color: var(--text); font-size: 16px; padding: 12px;
 }
 .text-input:focus { outline: none; border-color: var(--teal); }
@@ -245,7 +246,7 @@ html, body {
 .icon-picker { display: flex; flex-wrap: wrap; gap: 8px; }
 .icon-opt {
   width: 42px; height: 42px; border-radius: 10px;
-  background: var(--bg); border: 1px solid var(--line);
+  background: var(--bg); border: 1px solid var(--hairline);
   color: var(--muted); font-size: 19px; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
 }
@@ -254,7 +255,7 @@ html, body {
 .weekday-picker { display: flex; gap: 6px; }
 .wd {
   flex: 1; height: 38px; border-radius: 9px;
-  background: var(--bg); border: 1px solid var(--line);
+  background: var(--bg); border: 1px solid var(--hairline);
   color: var(--muted); font-size: 13px; cursor: pointer;
 }
 .wd.on { background: var(--teal); border-color: var(--teal); color: var(--teal-deep); font-weight: 600; }
@@ -265,5 +266,23 @@ html, body {
 .confirm-sheet { max-width: 460px; }
 .confirm-msg { font-size: 15px; line-height: 1.5; color: var(--text); margin: 4px 0 8px; }
 .danger-fill { background: var(--danger); color: #fff; }
+
+/* Day-complete moment — a quiet settle when every habit is done. Earned, not loud. */
+.progress-card.celebrate { animation: dayComplete 0.5s ease; }
+@keyframes dayComplete {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+.progress-count .ti { vertical-align: -1px; margin-right: 2px; }
+
+/* Honor the OS "reduce motion" setting — disable the pop/slide/press/celebrate motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
 
 [hidden] { display: none !important; }

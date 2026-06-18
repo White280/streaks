@@ -8,6 +8,7 @@ const WD_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 let state = Store.load();
 let selectedDate = todayKey();   // the date the Today view is showing
 let editing = null;              // habit being edited in the sheet, or {new:true}
+let prevAllDone = null;          // last-seen "all done today" state, for the day-complete moment
 
 /* ---------- date helpers (all local time) ---------- */
 function todayKey() { return dateKey(new Date()); }
@@ -107,10 +108,16 @@ function renderToday() {
   empty.hidden = state.habits.length !== 0;
 
   const doneCount = scheduled.filter(h => isDone(h.id, selectedDate)).length;
-  document.getElementById('progress-count').textContent = `${doneCount} / ${scheduled.length}`;
+  const allDone = scheduled.length > 0 && doneCount === scheduled.length;
+  document.getElementById('progress-count').innerHTML = allDone
+    ? '<i class="ti ti-circle-check" aria-hidden="true"></i>All done'
+    : `${doneCount} / ${scheduled.length}`;
   const pct = scheduled.length ? (doneCount / scheduled.length) * 100 : 0;
   document.getElementById('progress-fill').style.width = pct + '%';
   document.getElementById('progress-card').hidden = scheduled.length === 0;
+  // Celebrate only on the transition into "all done" (not on initial load or re-renders).
+  if (allDone && prevAllDone === false && selectedDate === todayKey()) celebrateDayComplete();
+  prevAllDone = allDone;
 
   list.innerHTML = '';
   scheduled.forEach(h => {
@@ -137,6 +144,13 @@ function renderToday() {
   if (scheduled.length === 0 && state.habits.length > 0) {
     list.innerHTML = `<div class="empty-state"><i class="ti ti-coffee"></i><p>Nothing scheduled today. Enjoy the rest!</p></div>`;
   }
+}
+
+function celebrateDayComplete() {
+  const card = document.getElementById('progress-card');
+  card.classList.remove('celebrate');
+  void card.offsetWidth; // force reflow so the animation restarts
+  card.classList.add('celebrate');
 }
 
 function renderHabits() {

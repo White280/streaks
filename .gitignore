@@ -1,6 +1,8 @@
 # Dev tooling / artifacts — not part of the deployed app
 .claude/
 .impeccable/
+.agents/
+skills-lock.json
 deploy/
 node_modules/
 *.log
