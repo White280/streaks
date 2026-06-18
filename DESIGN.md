@@ -6,6 +6,7 @@ colors:
   surface: "#161A22"
   surface-raised: "#1B2030"
   line: "#23293A"
+  hairline: "rgba(255,255,255,0.08)"
   ink: "#F2F3F5"
   muted: "#8A8F98"
   teal: "#5DCAA5"
@@ -15,38 +16,42 @@ colors:
   heat-1: "#0F6E56"
   heat-2: "#1D9E75"
   heat-3: "#5DCAA5"
+  scrim: "rgba(0,0,0,0.5)"
+  on-danger: "#FFFFFF"
 typography:
   display:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
     fontSize: "26px"
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "-0.3px"
   title:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
     fontSize: "22px"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "normal"
   body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.4
     letterSpacing: "normal"
   label:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
     fontSize: "13px"
     fontWeight: 400
     lineHeight: 1.3
     letterSpacing: "normal"
   micro:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
     fontSize: "11px"
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "normal"
 rounded:
+  cell: "3px"
+  chip: "9px"
   btn: "10px"
   sm: "12px"
   md: "14px"
@@ -149,8 +154,11 @@ tally — warmth rationed, never sprayed.
   One quiet step above the canvas — the primary way depth is expressed.
 - **Raised Control** (`#1B2030`): Secondary buttons, the header icon button, the
   active-but-neutral chip. One step above a surface.
-- **Hairline** (`#23293A`): Dividers, the empty heatmap cell, the progress track,
-  inactive icon-picker and weekday borders.
+- **Hairline fill** (`#23293A`): The empty heatmap cell and the progress track —
+  the solid dim used as a *fill* (and the source of the heat ramp's base step).
+- **Hairline border** (`rgba(255,255,255,0.08)`): Dividers and form-control borders
+  — the tab-bar top edge, text input, and picker tiles. A translucent white that
+  separates dark surfaces more subtly than a solid line.
 - **Ink** (`#F2F3F5`): Primary text. Near-white, never pure `#FFF`, to stay easy
   on dark-adapted eyes.
 - **Muted Ink** (`#8A8F98`): Secondary labels, dates, hints, completed-task text.
@@ -161,6 +169,11 @@ tally — warmth rationed, never sprayed.
   early/partial, brightest = the resting teal at full strength.
 - **Danger** (`#E24B4A`): Destructive actions only (delete a habit). Never
   decorative, never a status color elsewhere.
+- **Scrim** (`rgba(0,0,0,0.5)`): The backdrop behind the editor and confirm
+  sheets — dims the app to isolate the foreground (≈50% black, per the
+  modal-dismissal convention).
+- **On-Danger** (`#FFFFFF`): Text on the filled danger button (the confirm
+  "Delete"). The single place pure white is used, for maximum contrast on red.
 
 ### Named Rules
 **The One Light Rule.** Teal is the only color that may read as "bright" on a
@@ -173,14 +186,17 @@ load-bearing for low-light comfort. Never substitute the pure values.
 
 ## 3. Typography
 
-**Display Font:** System UI stack (`-apple-system, BlinkMacSystemFont, "Segoe UI",
-Roboto, Helvetica, Arial, sans-serif`)
-**Body Font:** Same system stack.
+**Display Font:** Inter Variable (with `-apple-system, BlinkMacSystemFont, "Segoe
+UI", Roboto, sans-serif` fallback)
+**Body Font:** Same — Inter throughout, all weights via the variable axis.
 **Label/Mono Font:** None distinct — one family, differentiated by weight and size.
 
-**Character:** Deliberately invisible. The native system font renders crisply at
-every size on the device, costs nothing to load, and disappears so the content is
-all you notice. Personality comes from spacing and restraint, not from a typeface.
+**Character:** Inter is a neutral, screen-tuned grotesque that sharpens numeric and
+label precision (streak counts, X/N, dates) over the OS default while staying quiet.
+Self-hosted (latin variable woff2 at `fonts/inter-variable.woff2`, `font-display:
+swap`) so it loads fast and works offline — no third-party font CDN. Personality
+still comes from spacing and restraint, not flourish. (Inter is a common choice;
+that's an accepted trade for its legibility and precision here.)
 
 ### Hierarchy
 - **Display** (600, 26px, line-height 1.1, letter-spacing -0.3px): The screen
@@ -239,13 +255,14 @@ instead. A glowing or heavily-shadowed card means the layering failed.
 - **Internal Padding:** 14px (`{spacing.card}`).
 
 ### Inputs / Fields
-- **Style:** Canvas-colored fill (`#0F1115`) inside a lifted sheet, 1px hairline
-  border (`#23293A`), 10px radius, 16px text (large enough to never trigger
-  mobile-zoom).
+- **Style:** Canvas-colored fill (`#0F1115`) inside a lifted sheet, 1px translucent
+  hairline border (`rgba(255,255,255,0.08)`), 10px radius, 16px text (large enough
+  to never trigger mobile-zoom).
 - **Focus:** Border shifts to teal (`#5DCAA5`); no glow, no ring bloom.
-- **Icon picker / Weekday picker:** Bordered tiles on the canvas; selected state
-  fills teal with deep-teal text (weekdays) or tints teal with a teal border
-  (icons). Selection is shown by fill *and* contrast, never color alone.
+- **Icon picker / Weekday picker:** Bordered tiles on the canvas (10px and the
+  smaller 9px `chip` radius respectively); selected state fills teal with deep-teal
+  text (weekdays) or tints teal with a teal border (icons). Selection is shown by
+  fill *and* contrast, never color alone.
 
 ### Navigation
 - **Style:** Fixed bottom tab bar, three items (Today / Habits / Stats), icon over
@@ -265,7 +282,8 @@ one tap. The whole card scales to `0.985` on press. This row is the app.
 
 ### Signature Component — The Consistency Heatmap
 A GitHub-style grid of ~18 week-columns × 7 day-rows. Empty/scheduled-but-undone
-cells are hairline (`#23293A`); completed days fill with the teal heat ramp.
+cells are hairline-fill (`#23293A`, the smallest 3px `cell` radius); completed days
+fill with the teal heat ramp.
 Unscheduled days (e.g. weekends for a weekday habit) stay empty by design, so the
 grid honestly reflects each habit's own schedule. Reflection, not decoration.
 

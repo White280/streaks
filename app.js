@@ -112,8 +112,8 @@ function renderToday() {
   document.getElementById('progress-count').innerHTML = allDone
     ? '<i class="ti ti-circle-check" aria-hidden="true"></i>All done'
     : `${doneCount} / ${scheduled.length}`;
-  const pct = scheduled.length ? (doneCount / scheduled.length) * 100 : 0;
-  document.getElementById('progress-fill').style.width = pct + '%';
+  const pct = scheduled.length ? doneCount / scheduled.length : 0;
+  document.getElementById('progress-fill').style.transform = `scaleX(${pct})`;
   document.getElementById('progress-card').hidden = scheduled.length === 0;
   // Celebrate only on the transition into "all done" (not on initial load or re-renders).
   if (allDone && prevAllDone === false && selectedDate === todayKey()) celebrateDayComplete();

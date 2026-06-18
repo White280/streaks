@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/inter-variable.woff2') format('woff2');
+}
+
 :root {
   --bg: #0F1115;
   --surface: #161A22;
@@ -20,7 +28,7 @@ html, body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -71,9 +79,10 @@ html, body {
   margin-top: 10px; overflow: hidden;
 }
 .progress-fill {
-  height: 100%; width: 0%;
-  background: var(--teal); border-radius: 99px;
-  transition: width 0.35s cubic-bezier(.4,0,.2,1);
+  height: 100%; width: 100%;
+  background: var(--teal);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s cubic-bezier(.4,0,.2,1);
 }
 
 /* ---------- Habit list ---------- */
